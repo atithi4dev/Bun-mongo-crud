@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi-stage-backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./.env
+    volumes:
+      - node_modules:/src/node_modules
+    networks:
+      - multi-check
+    depends_on:
+      - db
+  
+  db:
+    image: mongo:7
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    env_file:
+      - ./mongo.env 
+    volumes:
+      - db:/data/db
+    networks:
+      - multi-check
+
+volumes:
+  node_modules: 
+  db:
+
+networks:
+  multi-check:
+    driver: bridge
